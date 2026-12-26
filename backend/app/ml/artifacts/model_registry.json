@@ -1,0 +1,348 @@
+{
+  "generated_at": "2026-12-26T15:27:46",
+  "models": {
+    "risk": {
+      "name": "Road Risk Pattern Prior",
+      "version": "risk-logreg-v1.0",
+      "algorithm": "StandardScaler + Logistic Regression (scikit-learn)",
+      "purpose": "Secondary pattern prior blended at 20% with a 7-factor transparent heuristic index.",
+      "features": [
+        "hazard_pressure",
+        "near_miss_pressure",
+        "speed_pressure",
+        "visibility_pressure",
+        "surface_pressure",
+        "incident_pressure",
+        "speed_limit_norm",
+        "surface_quality",
+        "lighting_quality",
+        "exposure"
+      ],
+      "training": {
+        "dataset": "synthetic_demo",
+        "samples": 6000,
+        "train_samples": 4800,
+        "test_samples": 1200,
+        "label": "elevated_risk_tier (synthetic probabilistic ground truth with noise)",
+        "seed": 42
+      },
+      "metrics": {
+        "accuracy": 0.7458,
+        "precision": 0.7669,
+        "recall": 0.8315,
+        "f1": 0.7979,
+        "roc_auc": 0.8161,
+        "log_loss": 0.5102,
+        "positive_rate_test": 0.6033,
+        "test_samples": 1200,
+        "train_samples": 4800
+      },
+      "coefficients": {
+        "hazard_pressure": 0.6763,
+        "near_miss_pressure": 0.6476,
+        "speed_pressure": 0.5933,
+        "visibility_pressure": 0.3609,
+        "surface_pressure": 0.2842,
+        "incident_pressure": 0.2237,
+        "speed_limit_norm": 0.1745,
+        "surface_quality": -0.2894,
+        "lighting_quality": -0.2732,
+        "exposure": 0.153
+      },
+      "notes": "Metrics reflect a synthetic hold-out set only. They are not evidence of real-world predictive performance."
+    },
+    "near_miss": {
+      "name": "Near-Miss Pattern Classifier",
+      "version": "near-miss-rf-v1.0",
+      "algorithm": "Random Forest Classifier (180 trees, max depth 10, scikit-learn)",
+      "purpose": "Classifies user-reported near-misses into five conflict patterns and returns class probabilities.",
+      "features": [
+        "ctx_pedestrian_crossing",
+        "ctx_junction",
+        "ctx_curve",
+        "ctx_school_zone",
+        "ctx_highway_merge",
+        "ctx_rural_road",
+        "ctx_market_street",
+        "party_two_wheeler",
+        "party_pedestrian",
+        "party_cyclist",
+        "party_car",
+        "party_bus_truck",
+        "party_unknown",
+        "light_daylight",
+        "light_dusk",
+        "light_night",
+        "light_low_visibility",
+        "speed_kmh",
+        "hour_sin",
+        "hour_cos",
+        "is_night",
+        "speed_over_45",
+        "two_wheeler_involved",
+        "pedestrian_involved"
+      ],
+      "training": {
+        "dataset": "synthetic_demo",
+        "samples": 6000,
+        "train_samples": 4800,
+        "test_samples": 1200,
+        "label": "conflict pattern (synthetic probabilistic generator)",
+        "seed": 42
+      },
+      "metrics": {
+        "accuracy": 0.6567,
+        "macro_f1": 0.5731,
+        "weighted_f1": 0.6326,
+        "per_class": {
+          "pedestrian_conflict": {
+            "precision": 0.625,
+            "recall": 0.838,
+            "f1-score": 0.716,
+            "support": 376.0
+          },
+          "junction_conflict": {
+            "precision": 0.772,
+            "recall": 0.67,
+            "f1-score": 0.717,
+            "support": 288.0
+          },
+          "speeding_conflict": {
+            "precision": 0.462,
+            "recall": 0.097,
+            "f1-score": 0.16,
+            "support": 124.0
+          },
+          "rural_curve_conflict": {
+            "precision": 0.607,
+            "recall": 0.759,
+            "f1-score": 0.675,
+            "support": 224.0
+          },
+          "mixed_traffic_conflict": {
+            "precision": 0.7,
+            "recall": 0.521,
+            "f1-score": 0.598,
+            "support": 188.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            315,
+            11,
+            2,
+            20,
+            28
+          ],
+          [
+            62,
+            193,
+            3,
+            22,
+            8
+          ],
+          [
+            37,
+            23,
+            12,
+            47,
+            5
+          ],
+          [
+            36,
+            9,
+            8,
+            170,
+            1
+          ],
+          [
+            54,
+            14,
+            1,
+            21,
+            98
+          ]
+        ],
+        "class_order": [
+          "pedestrian_conflict",
+          "junction_conflict",
+          "speeding_conflict",
+          "rural_curve_conflict",
+          "mixed_traffic_conflict"
+        ],
+        "test_samples": 1200,
+        "train_samples": 4800
+      },
+      "notes": "Synthetic hold-out metrics only; labels were generated from rule-like probabilities plus sampling noise."
+    },
+    "motion_anomaly": {
+      "name": "Motion Anomaly Detector",
+      "version": "motion-iforest-v1.0",
+      "algorithm": "Isolation Forest (200 trees, contamination=0.08, scikit-learn)",
+      "purpose": "Unsupervised anomaly score for sensor windows; combined with deterministic physics rules and fusion model.",
+      "features": [
+        "peak_accel_g",
+        "peak_dynamic_g",
+        "accel_rms_dynamic_g",
+        "jerk_peak_g_s",
+        "gyro_peak_dps",
+        "gyro_rms_dps",
+        "tilt_change_deg",
+        "accel_spike_count",
+        "free_fall_present"
+      ],
+      "training": {
+        "dataset": "synthetic_demo (normal riding windows only)",
+        "train_normal_windows": 2400,
+        "label": "unsupervised; evaluated against synthetic anomaly classes",
+        "seed": 42
+      },
+      "metrics": {
+        "threshold": 55.0,
+        "normal_false_positive_rate": 0.045,
+        "overall_recall": 0.9976,
+        "precision": 0.9588,
+        "f1": 0.9778,
+        "recall_by_kind": {
+          "pothole_jolt": 1.0,
+          "hard_braking": 0.986,
+          "harsh_cornering": 1.0,
+          "unusual_motion": 1.0,
+          "crash_impact": 1.0,
+          "device_drop": 1.0
+        },
+        "mean_anomaly_score_by_kind": {
+          "pothole_jolt": 120.0,
+          "hard_braking": 116.3,
+          "harsh_cornering": 119.7,
+          "unusual_motion": 120.0,
+          "crash_impact": 120.0,
+          "device_drop": 120.0
+        },
+        "mean_anomaly_score_normal": 13.16,
+        "eval_normal_windows": 400,
+        "eval_anomaly_windows": 420,
+        "train_normal_windows": 2400
+      },
+      "notes": "Synthetic evaluation only. Real-device false-positive rates must be measured in field trials."
+    },
+    "suspicion": {
+      "name": "Sensor-Fusion Accident Suspicion Model",
+      "version": "suspicion-logreg-v1.0",
+      "algorithm": "StandardScaler + Logistic Regression with engineered interaction features (scikit-learn)",
+      "purpose": "Estimates accident suspicion from a sensor window; gated by physics rules, anomaly score, deterministic false-positive caps and user confirmation.",
+      "features": [
+        "peak_accel_g",
+        "peak_dynamic_g",
+        "gyro_peak_dps",
+        "tilt_change_deg",
+        "jerk_peak_g_s",
+        "accel_rms_dynamic_g",
+        "speed_drop_kmh",
+        "post_immobility_s",
+        "free_fall_present",
+        "moving_context",
+        "gps_lost",
+        "isolated_spike",
+        "vulnerable_mode",
+        "night_time",
+        "corroboration_count",
+        "impact_x_immobility",
+        "impact_x_speed_drop",
+        "gyro_x_immobility",
+        "freefall_stationary"
+      ],
+      "training": {
+        "dataset": "synthetic_demo (synthetic sensor windows across 7 motion scenarios)",
+        "windows": 5200,
+        "train_samples": 4056,
+        "test_samples": 1144,
+        "label": "accident_suspected (synthetic noisy ground truth)",
+        "seed": 42
+      },
+      "metrics": {
+        "accuracy": 0.9056,
+        "precision": 0.9806,
+        "recall": 0.6601,
+        "f1": 0.7891,
+        "roc_auc": 0.937,
+        "brier_score": 0.07,
+        "positive_rate_test": 0.2675,
+        "test_samples": 1144,
+        "train_samples": 4056,
+        "mean_suspicion_by_scenario": {
+          "normal": {
+            "mean_suspicion": 0.053,
+            "synthetic_label_rate": 0.04
+          },
+          "pothole_jolt": {
+            "mean_suspicion": 0.021,
+            "synthetic_label_rate": 0.021
+          },
+          "hard_braking": {
+            "mean_suspicion": 0.061,
+            "synthetic_label_rate": 0.088
+          },
+          "harsh_cornering": {
+            "mean_suspicion": 0.057,
+            "synthetic_label_rate": 0.04
+          },
+          "unusual_motion": {
+            "mean_suspicion": 0.351,
+            "synthetic_label_rate": 0.357
+          },
+          "crash_impact": {
+            "mean_suspicion": 0.983,
+            "synthetic_label_rate": 0.99
+          },
+          "device_drop": {
+            "mean_suspicion": 0.211,
+            "synthetic_label_rate": 0.129
+          }
+        }
+      },
+      "coefficients": {
+        "peak_accel_g": 0.4213,
+        "peak_dynamic_g": 0.4318,
+        "gyro_peak_dps": -0.1693,
+        "tilt_change_deg": 0.2445,
+        "jerk_peak_g_s": 0.108,
+        "accel_rms_dynamic_g": -0.0574,
+        "speed_drop_kmh": 0.4049,
+        "post_immobility_s": 0.5035,
+        "free_fall_present": 0.0252,
+        "moving_context": -0.1484,
+        "gps_lost": 0.0,
+        "isolated_spike": -0.5185,
+        "vulnerable_mode": 0.2275,
+        "night_time": 0.1911,
+        "corroboration_count": 0.2063,
+        "impact_x_immobility": 1.0343,
+        "impact_x_speed_drop": 0.4463,
+        "gyro_x_immobility": -0.2178,
+        "freefall_stationary": -0.8963
+      },
+      "operating_thresholds": {
+        "needs_confirmation": 0.15,
+        "auto_create_awaiting_confirmation_incident": 0.58
+      },
+      "notes": "Synthetic metrics only; real-world sensitivity and false-positive rate are unknown until field validation."
+    }
+  },
+  "dataset": {
+    "type": "synthetic_demo",
+    "generator": "app/ml/synthetic.py + model-specific tabular generators (fixed seeds)",
+    "disclaimer": "All models are trained and evaluated on generated synthetic data for hackathon demonstration. They have NOT been validated on real crash, near-miss, road or smartphone-sensor datasets.",
+    "trained_at": "2026-12-26T15:27:46",
+    "training_seconds": 50.41
+  },
+  "available": true,
+  "methodology_doc": "docs/AI_METHODOLOGY.md",
+  "disclaimer": "Synthetic-only training and evaluation. Real-world performance is unknown until validated on ethically sourced, labelled field data.",
+  "library_versions": {
+    "python": "3.14",
+    "numpy": "2.5.5",
+    "scikit_learn": "1.10.0",
+    "joblib": "1.6.0"
+  }
+}

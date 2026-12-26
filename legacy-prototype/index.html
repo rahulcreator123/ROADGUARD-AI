@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#07111f">
+  <meta name="description" content="ROADGUARD AI camera-independent road safety prototype">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>ROADGUARD AI | Road Safety Intelligence</title>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="ROADGUARD AI home">
+      <span class="brand-mark">R</span><span>ROADGUARD <b>AI</b><small>ROAD SAFETY INTELLIGENCE</small></span>
+    </a>
+    <div class="top-actions">
+      <span class="connection"><i id="connectionDot"></i><span id="connectionText">Checking connection</span></span>
+      <button class="icon-btn" id="installBtn" hidden>Install app</button>
+      <button class="icon-btn" id="exportBtn">Export report</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div>
+        <div class="eyebrow"><span class="pulse"></span> CAMERA-INDEPENDENT SAFETY NETWORK</div>
+        <h1>Every journey.<br><em>One safer network.</em></h1>
+        <p>Predict road risk, protect vulnerable road users, and coordinate emergency response — using smartphones, sensors and community intelligence.</p>
+        <div class="hero-actions">
+          <button class="btn primary" id="monitorBtn"><span>▶</span> Start safety monitoring</button>
+          <button class="btn secondary" id="demoBtn">Run guided demo</button>
+        </div>
+        <div class="notice">Prototype mode: alerts and dispatch are simulated. No emergency service is contacted.</div>
+      </div>
+      <div class="hero-visual" aria-label="Three stages of road safety">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="core"><span>RG</span><small>AI CORE</small></div>
+        <div class="orbit-label label-one"><b>01</b> PREVENT</div>
+        <div class="orbit-label label-two"><b>02</b> PROTECT</div>
+        <div class="orbit-label label-three"><b>03</b> RESCUE</div>
+      </div>
+    </section>
+
+    <section class="status-grid">
+      <article class="stat-card"><div class="stat-head">ROAD RISK INDEX <span class="mini-icon amber">◇</span></div><div class="stat-value" id="riskValue">18<span>/100</span></div><div class="stat-foot"><span class="risk-pill low" id="riskLabel">LOW RISK</span><span id="riskHint">No active hazards</span></div><div class="meter"><i id="riskMeter" style="width:18%"></i></div></article>
+      <article class="stat-card"><div class="stat-head">MONITORING STATUS <span class="mini-icon green">⌁</span></div><div class="stat-value compact" id="monitorState">STANDBY</div><div class="stat-foot"><span id="gpsState">GPS not enabled</span><span id="sensorState">Motion inactive</span></div><div class="stat-note">Sensors run only with permission.</div></article>
+      <article class="stat-card"><div class="stat-head">COMMUNITY SIGNALS <span class="mini-icon blue">◎</span></div><div class="stat-value" id="signalCount">0</div><div class="stat-foot"><span>Reports stored locally</span><span id="nearMissCount">0 near-misses</span></div><div class="stat-note">Reports are not independently verified.</div></article>
+      <article class="stat-card"><div class="stat-head">EMERGENCY EVENTS <span class="mini-icon red">✚</span></div><div class="stat-value" id="emergencyCount">0</div><div class="stat-foot"><span>Prototype incidents</span><span>Dispatch not connected</span></div><div class="stat-note">Never use this demo for a real emergency.</div></article>
+    </section>
+
+    <nav class="tabs" aria-label="Main sections">
+      <button class="tab active" data-tab="overview">Overview</button>
+      <button class="tab" data-tab="map">Risk map</button>
+      <button class="tab" data-tab="report">Report hazard</button>
+      <button class="tab" data-tab="rescue">Emergency response</button>
+      <button class="tab" data-tab="how">How it works</button>
+    </nav>
+
+    <section class="panel active" id="panel-overview">
+      <div class="section-heading"><div><div class="eyebrow">LIVE INTELLIGENCE</div><h2>Protection in three layers</h2></div><span class="tag">CAMERA-FREE BY DESIGN</span></div>
+      <div class="layer-grid">
+        <article class="layer-card prevent"><div class="layer-top"><span class="layer-number">01</span><span class="layer-symbol">⌁</span></div><h3>Prevent</h3><p>Identify risky road segments using speed, road reports, weather context and historical signals.</p><ul><li>GPS speed awareness</li><li>Road hazard warnings</li><li>Dynamic Road Risk DNA</li></ul><button class="text-btn" data-jump="map">Explore risk map ↗</button></article>
+        <article class="layer-card protect"><div class="layer-top"><span class="layer-number">02</span><span class="layer-symbol">◇</span></div><h3>Protect</h3><p>Use smartphone motion patterns and cooperative reports to warn riders and pedestrians.</p><ul><li>Near-miss reporting</li><li>Sudden braking signals</li><li>Vulnerable-user alerts</li></ul><button class="text-btn" data-jump="report">Add a safety signal ↗</button></article>
+        <article class="layer-card rescue"><div class="layer-top"><span class="layer-number">03</span><span class="layer-symbol">✚</span></div><h3>Rescue</h3><p>Turn a suspected crash into a structured, location-aware incident workflow.</p><ul><li>Impact-like event detection</li><li>Incident verification step</li><li>Emergency contact workflow</li></ul><button class="text-btn" data-jump="rescue">Open response centre ↗</button></article>
+      </div>
+
+      <div class="content-grid">
+        <article class="surface">
+          <div class="surface-head"><div><div class="eyebrow">ROAD RISK DNA</div><h3>Current risk factors</h3></div><span class="tag muted">DEMO MODEL</span></div>
+          <div id="factorList" class="factor-list">
+            <div class="factor"><span>Road condition reports</span><b>Low</b><div class="factor-track"><i style="width:12%"></i></div></div>
+            <div class="factor"><span>Speed exposure</span><b>Low</b><div class="factor-track"><i style="width:18%"></i></div></div>
+            <div class="factor"><span>Near-miss activity</span><b>Low</b><div class="factor-track"><i style="width:8%"></i></div></div>
+            <div class="factor"><span>Weather / visibility</span><b>Unknown</b><div class="factor-track"><i style="width:0%"></i></div></div>
+          </div>
+          <p class="small muted">Risk score is an illustrative prototype heuristic, not a validated crash probability.</p>
+        </article>
+        <article class="surface">
+          <div class="surface-head"><div><div class="eyebrow">ACTIVITY STREAM</div><h3>Recent safety signals</h3></div><button class="text-btn" id="clearActivity">Clear</button></div>
+          <div id="activityList" class="activity-list"><div class="empty">No events yet. Start monitoring or run the guided demo.</div></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-map">
+      <div class="section-heading"><div><div class="eyebrow">PREVENTION LAYER</div><h2>Community risk map</h2><p class="muted">A schematic local view of reports stored on this device.</p></div><button class="btn secondary small" id="locateBtn">◎ Locate me</button></div>
+      <div class="map-layout">
+        <div class="map-canvas" id="mapCanvas">
+          <div class="map-grid"></div><div class="road road-h"></div><div class="road road-v"></div><div class="road road-diag"></div>
+          <span class="map-label ml-a">MAIN ROAD</span><span class="map-label ml-b">MARKET STREET</span><span class="map-label ml-c">SCHOOL ZONE</span>
+          <div class="map-center" id="mapCenter">Your location<br><small>Enable GPS to locate</small></div>
+          <div id="mapPins"></div>
+          <div class="map-legend"><span><i class="pin-dot red"></i> High risk</span><span><i class="pin-dot yellow"></i> Caution</span><span><i class="pin-dot green"></i> Low risk</span></div>
+        </div>
+        <aside class="surface map-side"><div class="eyebrow">ROAD SEGMENTS</div><h3>Risk overview</h3><div id="segmentList" class="segment-list"><p class="empty">No community reports yet.</p></div><button class="btn primary full" data-jump="report">＋ Report a hazard</button><p class="small muted">Map is schematic and does not represent surveyed road geometry. GPS coordinates are shown only when you grant permission.</p></aside>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-report">
+      <div class="section-heading"><div><div class="eyebrow">PROTECT THE NEXT ROAD USER</div><h2>Report a road hazard or near-miss</h2><p class="muted">A community signal can help warn other road users.</p></div></div>
+      <div class="form-layout">
+        <form class="surface report-form" id="reportForm">
+          <label>Signal type<select id="reportType" required><option value="pothole">Pothole / damaged road</option><option value="streetlight">Broken streetlight / poor visibility</option><option value="obstruction">Road obstruction</option><option value="unsafe_crossing">Unsafe pedestrian crossing</option><option value="near_miss">Near-miss / close call</option><option value="speed_risk">Repeated speeding concern</option></select></label>
+          <label>Severity<select id="severity"><option value="low">Low — monitor</option><option value="medium" selected>Medium — caution</option><option value="high">High — urgent attention</option></select></label>
+          <label>Location description<input id="locationText" maxlength="120" placeholder="e.g. Near bus stop, GST Road" required></label>
+          <div class="location-row"><div><span class="field-label">GPS coordinates</span><p class="small muted" id="reportCoords">Not attached</p></div><button type="button" class="btn secondary small" id="attachLocation">Attach GPS</button></div>
+          <label>Additional details<textarea id="reportDetails" rows="3" maxlength="500" placeholder="Describe what happened (optional)"></textarea></label>
+          <button class="btn primary full" type="submit">Submit community signal</button>
+          <p class="small muted">Reports are saved on this device for this prototype. Do not include personal or identifying information.</p>
+        </form>
+        <aside class="surface"><div class="eyebrow">WHY REPORT?</div><h3>Cooperative safety</h3><p class="muted">ROADGUARD AI aggregates signals to highlight locations that may need attention.</p><div class="callout"><b>Privacy by default</b><p>Location is only attached when you explicitly request it. Data remains in this browser unless you export it.</p></div><div class="callout"><b>Human verification matters</b><p>Community reports can be inaccurate. A real deployment needs moderation, corroboration and authority workflows.</p></div></aside>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-rescue">
+      <div class="section-heading"><div><div class="eyebrow">RESCUE LAYER</div><h2>Emergency response centre</h2><p class="muted">Demonstration workflow only — no live dispatch integration.</p></div><span class="tag danger-tag">SIMULATION</span></div>
+      <div class="rescue-grid">
+        <article class="surface rescue-call"><div class="rescue-icon">✚</div><h3>Suspected crash workflow</h3><p class="muted">Create a simulated incident to demonstrate detection, verification and escalation.</p><button class="btn danger full" id="simulateCrash">Simulate suspected accident</button><button class="btn secondary full" id="manualEmergency">Create manual incident</button><p class="small muted">For a real emergency in India, call 112 directly. This prototype does not contact emergency services.</p></article>
+        <article class="surface"><div class="surface-head"><div><div class="eyebrow">INCIDENT QUEUE</div><h3>Response status</h3></div><span class="tag muted" id="incidentCount">0 incidents</span></div><div id="incidentList" class="incident-list"><div class="empty">No incidents in this session.</div></div></article>
+      </div>
+      <div class="surface response-steps"><div class="eyebrow">RESPONSE PROTOCOL</div><div class="protocol"><div><b>01</b><span>Detect</span><small>Sensor anomaly or user report</small></div><div><b>02</b><span>Verify</span><small>Ask user to confirm / cancel</small></div><div><b>03</b><span>Locate</span><small>Attach available GPS position</small></div><div><b>04</b><span>Escalate</span><small>Notify configured contacts / responders</small></div></div></div>
+    </section>
+
+    <section class="panel" id="panel-how">
+      <div class="section-heading"><div><div class="eyebrow">TECHNICAL OVERVIEW</div><h2>How ROADGUARD AI works</h2><p class="muted">A sensor-fusion approach that does not require roadside cameras.</p></div></div>
+      <div class="how-grid">
+        <article class="surface"><span class="how-icon">⌖</span><h3>Smartphone GPS</h3><p>Location and speed estimates when the user grants location permission. GPS accuracy varies by device and environment.</p></article>
+        <article class="surface"><span class="how-icon">⌁</span><h3>Motion sensors</h3><p>Accelerometer and gyroscope can flag unusual movement. They cannot prove a crash on their own.</p></article>
+        <article class="surface"><span class="how-icon">◎</span><h3>Community signals</h3><p>People report hazards and near-misses. Corroboration increases confidence before a location is escalated.</p></article>
+        <article class="surface"><span class="how-icon">◇</span><h3>Risk engine</h3><p>An explainable weighted score combines hazard severity, repeated reports and near-miss activity.</p></article>
+      </div>
+      <div class="surface"><div class="eyebrow">PROTOTYPE LIMITATIONS</div><h3>What this version does — and does not — claim</h3><ul class="limitations"><li>GPS speed is approximate and should not be used for enforcement.</li><li>Motion anomalies are not reliable crash confirmation; false positives are possible.</li><li>No automatic ambulance dispatch, hospital availability, or live responder connection exists.</li><li>No pedestrian or vehicle detection without additional cooperative devices or optional cameras.</li><li>Offline storage is local to this browser and may be cleared by the user or browser.</li><li>Risk scores are illustrative and require field validation before any safety-critical use.</li></ul></div>
+    </section>
+
+    <footer><span>ROADGUARD AI · HACKATHON PROTOTYPE</span><span>Built for demonstration · Not an emergency service</span></footer>
+  </main>
+
+  <dialog id="eventDialog" class="modal">
+    <form method="dialog" class="modal-box"><button class="modal-close" aria-label="Close">×</button><div class="eyebrow" id="dialogEyebrow">SAFETY EVENT</div><h2 id="dialogTitle">Event detected</h2><p id="dialogMessage"></p><div id="dialogActions" class="modal-actions"><button class="btn primary" value="ok">Continue</button></div></form>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
